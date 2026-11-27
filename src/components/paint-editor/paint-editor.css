@@ -129,6 +129,23 @@ $border-radius: 0.25rem;
     margin-right: calc(2 * $grid-unit);
 }
 
+.farbling-warning {
+    margin-bottom: calc(2 * $grid-unit);
+    padding: $grid-unit calc(2 * $grid-unit);
+    border: 1px solid $control-primary;
+    border-radius: .25rem;
+    background-color: rgba(255, 171, 25, 0.15);
+    color: $text-primary;
+    font-size: .75rem;
+    line-height: 1.25;
+}
+
+.farbling-warning-link {
+    color: inherit;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
 .canvas-container {
     width: 100%;
     flex-grow: 1;
