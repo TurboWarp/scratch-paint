@@ -14,11 +14,14 @@ class EyeDropperTool extends paper.Tool {
         const backgroundRaster3x = getBackgroundGuideLayer().rasterize(
             72 * ZOOM_SCALE * paper.view.zoom, false /* insert */, paper.view.bounds);
 
+        const bufferWidth = Math.ceil(paper.view.viewSize.width * ZOOM_SCALE);
+        const bufferHeight = Math.ceil(paper.view.viewSize.height * ZOOM_SCALE);
+
         // Canvas from which loupe is cut, shows art and grid
-        this.bufferCanvas = createCanvas(canvas.width * ZOOM_SCALE, canvas.height * ZOOM_SCALE);
+        this.bufferCanvas = createCanvas(bufferWidth, bufferHeight);
         const bufferCanvasContext = this.bufferCanvas.getContext('2d');
         // Canvas to sample colors from; just the art
-        this.colorCanvas = createCanvas(canvas.width * ZOOM_SCALE, canvas.height * ZOOM_SCALE);
+        this.colorCanvas = createCanvas(bufferWidth, bufferHeight);
         const colorCanvasContext = this.colorCanvas.getContext('2d');
 
         backgroundRaster3x.onLoad = () => {
