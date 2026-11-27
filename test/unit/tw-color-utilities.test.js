@@ -1,24 +1,25 @@
-/* eslint-env jest */
+import {test} from 'node:test';
+import assert from 'node:assert';
 
 import {makeAlphaComponent, colorToHex} from '../../src/lib/tw-color-utils';
 
 test('makeAlphaComponent', () => {
-    expect(makeAlphaComponent(0)).toBe('00');
-    expect(makeAlphaComponent(1 / 255)).toBe('01');
-    expect(makeAlphaComponent(254 / 255)).toBe('fe');
-    expect(makeAlphaComponent(1)).toBe('ff');
+    assert.strictEqual(makeAlphaComponent(0), '00');
+    assert.strictEqual(makeAlphaComponent(1 / 255), '01');
+    assert.strictEqual(makeAlphaComponent(254 / 255), 'fe');
+    assert.strictEqual(makeAlphaComponent(1), 'ff');
 });
 
 test('colorToHex', () => {
-    expect(colorToHex('#abcdef')).toBe('#abcdef');
-    expect(colorToHex('#12345ffF')).toBe('#12345f');
-    expect(colorToHex('#347AA1fe')).toBe('#347aa1fe');
-    expect(colorToHex('#abcdef00')).toBe('#abcdef00');
-    expect(colorToHex('#00000000')).toBe('#00000000');
-    expect(colorToHex('#aB0')).toBe('#aabb00');
-    expect(colorToHex('#bb3f')).toBe('#bbbb33');
-    expect(colorToHex('#0000')).toBe('#00000000');
-    expect(colorToHex('rgb(25, 80, 250)')).toBe('#1950fa');
-    expect(colorToHex('something invalid')).toBe('#00000000');
-    expect(colorToHex('red')).toBe('#ff0000');
+    assert.strictEqual(colorToHex('#abcdef'), '#abcdef');
+    assert.strictEqual(colorToHex('#12345ffF'), '#12345f');
+    assert.strictEqual(colorToHex('#347AA1fe'), '#347aa1fe');
+    assert.strictEqual(colorToHex('#abcdef00'), '#abcdef00');
+    assert.strictEqual(colorToHex('#00000000'), '#00000000');
+    assert.strictEqual(colorToHex('#aB0'), '#aabb00');
+    assert.strictEqual(colorToHex('#bb3f'), '#bbbb33');
+    assert.strictEqual(colorToHex('#0000'), '#00000000');
+    assert.strictEqual(colorToHex('rgb(25, 80, 250)'), '#1950fa');
+    assert.strictEqual(colorToHex('something invalid'), '#00000000');
+    assert.strictEqual(colorToHex('red'), '#ff0000');
 });

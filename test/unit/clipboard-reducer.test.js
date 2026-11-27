@@ -1,4 +1,5 @@
-/* eslint-env jest */
+import {test} from 'node:test';
+import assert from 'node:assert';
 import clipboardReducer, {
     clearPasteOffset, incrementPasteOffset, setClipboardItems
 } from '../../src/reducers/clipboard';
@@ -6,8 +7,14 @@ import clipboardReducer, {
 test('initialState', () => {
     let defaultState;
 
-    expect(clipboardReducer(defaultState /* state */, {type: 'anything'} /* action */).items).toBeDefined();
-    expect(clipboardReducer(defaultState /* state */, {type: 'anything'} /* action */).pasteOffset).toBeDefined();
+    assert.notStrictEqual(
+        typeof clipboardReducer(defaultState /* state */, {type: 'anything'} /* action */).items,
+        'undefined'
+    );
+    assert.notStrictEqual(
+        typeof clipboardReducer(defaultState /* state */, {type: 'anything'} /* action */).pasteOffset,
+        'undefined'
+    );
 });
 
 test('setClipboardItems', () => {
@@ -15,14 +22,22 @@ test('setClipboardItems', () => {
 
     const newSelected1 = ['selected1', 'selected2'];
     const newSelected2 = ['selected1', 'selected3'];
-    expect(clipboardReducer(defaultState /* state */, setClipboardItems(newSelected1) /* action */).items)
-        .toEqual(newSelected1);
-    expect(clipboardReducer(defaultState /* state */, setClipboardItems(newSelected1) /* action */).pasteOffset)
-        .toEqual(1);
-    expect(clipboardReducer(newSelected1, setClipboardItems(newSelected2) /* action */).items)
-        .toEqual(newSelected2);
-    expect(clipboardReducer(defaultState /* state */, setClipboardItems(newSelected1) /* action */).pasteOffset)
-        .toEqual(1);
+    assert.deepStrictEqual(
+        clipboardReducer(defaultState /* state */, setClipboardItems(newSelected1) /* action */).items,
+        newSelected1
+    );
+    assert.deepStrictEqual(
+        clipboardReducer(defaultState /* state */, setClipboardItems(newSelected1) /* action */).pasteOffset,
+        1
+    );
+    assert.deepStrictEqual(
+        clipboardReducer(newSelected1, setClipboardItems(newSelected2) /* action */).items,
+        newSelected2
+    );
+    assert.deepStrictEqual(
+        clipboardReducer(defaultState /* state */, setClipboardItems(newSelected1) /* action */).pasteOffset,
+        1
+    );
 });
 
 test('incrementPasteOffset', () => {
@@ -31,10 +46,8 @@ test('incrementPasteOffset', () => {
         pasteOffset: 1
     };
 
-    expect(clipboardReducer(origState /* state */, incrementPasteOffset() /* action */).pasteOffset)
-        .toEqual(2);
-    expect(clipboardReducer(origState, incrementPasteOffset() /* action */).items)
-        .toEqual(origState.items);
+    assert.deepStrictEqual(clipboardReducer(origState /* state */, incrementPasteOffset() /* action */).pasteOffset, 2);
+    assert.deepStrictEqual(clipboardReducer(origState, incrementPasteOffset() /* action */).items, origState.items);
 });
 
 test('clearPasteOffset', () => {
@@ -43,10 +56,8 @@ test('clearPasteOffset', () => {
         pasteOffset: 1
     };
 
-    expect(clipboardReducer(origState /* state */, clearPasteOffset() /* action */).pasteOffset)
-        .toEqual(0);
-    expect(clipboardReducer(origState, clearPasteOffset() /* action */).items)
-        .toEqual(origState.items);
+    assert.deepStrictEqual(clipboardReducer(origState /* state */, clearPasteOffset() /* action */).pasteOffset, 0);
+    assert.deepStrictEqual(clipboardReducer(origState, clearPasteOffset() /* action */).items, origState.items);
 });
 
 test('invalidSetClipboardItems', () => {
@@ -56,10 +67,13 @@ test('invalidSetClipboardItems', () => {
     };
     const nothingSelected = [];
 
-    expect(clipboardReducer(origState /* state */, setClipboardItems() /* action */))
-        .toBe(origState);
-    expect(clipboardReducer(origState /* state */, setClipboardItems('notAnArray') /* action */))
-        .toBe(origState);
-    expect(clipboardReducer(origState /* state */, setClipboardItems(nothingSelected) /* action */))
-        .toBe(origState);
+    assert.strictEqual(clipboardReducer(origState /* state */, setClipboardItems() /* action */), origState);
+    assert.strictEqual(
+        clipboardReducer(origState /* state */, setClipboardItems('notAnArray') /* action */),
+        origState
+    );
+    assert.strictEqual(
+        clipboardReducer(origState /* state */, setClipboardItems(nothingSelected) /* action */),
+        origState
+    );
 });

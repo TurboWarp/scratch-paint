@@ -1,4 +1,5 @@
-/* eslint-env jest */
+import {test} from 'node:test';
+import assert from 'node:assert';
 import undoReducer, {
     undoSnapshot, undo, redo, clearUndoState, MAX_STACK_SIZE
 } from '../../src/reducers/undo';
@@ -6,9 +7,9 @@ import undoReducer, {
 test('initialState', () => {
     let defaultState;
 
-    expect(undoReducer(defaultState /* state */, {type: 'anything'} /* action */)).toBeDefined();
-    expect(undoReducer(defaultState /* state */, {type: 'anything'} /* action */).pointer).toEqual(-1);
-    expect(undoReducer(defaultState /* state */, {type: 'anything'} /* action */).stack).toHaveLength(0);
+    assert.notStrictEqual(typeof undoReducer(defaultState /* state */, {type: 'anything'} /* action */), 'undefined');
+    assert.deepStrictEqual(undoReducer(defaultState /* state */, {type: 'anything'} /* action */).pointer, -1);
+    assert.strictEqual(undoReducer(defaultState /* state */, {type: 'anything'} /* action */).stack.length, 0);
 });
 
 test('snapshot', () => {
@@ -17,15 +18,15 @@ test('snapshot', () => {
     const state2 = {state: 2};
 
     let reduxState = undoReducer(defaultState /* state */, undoSnapshot([state1]) /* action */);
-    expect(reduxState.pointer).toEqual(0);
-    expect(reduxState.stack).toHaveLength(1);
-    expect(reduxState.stack[0]).toEqual(state1);
+    assert.deepStrictEqual(reduxState.pointer, 0);
+    assert.strictEqual(reduxState.stack.length, 1);
+    assert.deepStrictEqual(reduxState.stack[0], state1);
 
     reduxState = undoReducer(reduxState /* state */, undoSnapshot([state2]) /* action */);
-    expect(reduxState.pointer).toEqual(1);
-    expect(reduxState.stack).toHaveLength(2);
-    expect(reduxState.stack[0]).toEqual(state1);
-    expect(reduxState.stack[1]).toEqual(state2);
+    assert.deepStrictEqual(reduxState.pointer, 1);
+    assert.strictEqual(reduxState.stack.length, 2);
+    assert.deepStrictEqual(reduxState.stack[0], state1);
+    assert.deepStrictEqual(reduxState.stack[1], state2);
 });
 
 test('invalidSnapshot', () => {
@@ -34,7 +35,7 @@ test('invalidSnapshot', () => {
 
     const reduxState = undoReducer(defaultState /* state */, undoSnapshot([state1]) /* action */);
     const newReduxState = undoReducer(reduxState /* state */, undoSnapshot() /* action */); // No snapshot provided
-    expect(reduxState).toEqual(newReduxState);
+    assert.deepStrictEqual(reduxState, newReduxState);
 });
 
 test('clearUndoState', () => {
@@ -47,8 +48,8 @@ test('clearUndoState', () => {
     undoReducer(reduxState /* state */, undoSnapshot([state2]) /* action */);
     const newReduxState = undoReducer(reduxState /* state */, clearUndoState() /* action */);
 
-    expect(newReduxState.pointer).toEqual(-1);
-    expect(newReduxState.stack).toHaveLength(0);
+    assert.deepStrictEqual(newReduxState.pointer, -1);
+    assert.strictEqual(newReduxState.stack.length, 0);
 });
 
 test('cantUndo', () => {
@@ -58,15 +59,15 @@ test('cantUndo', () => {
     // Undo when there's no undo stack
     let reduxState = undoReducer(defaultState /* state */, undo() /* action */);
 
-    expect(reduxState.pointer).toEqual(-1);
-    expect(reduxState.stack).toHaveLength(0);
+    assert.deepStrictEqual(reduxState.pointer, -1);
+    assert.strictEqual(reduxState.stack.length, 0);
 
     // Undo when there's only one state
     reduxState = undoReducer(reduxState /* state */, undoSnapshot([state1]) /* action */);
     reduxState = undoReducer(reduxState /* state */, undo() /* action */);
 
-    expect(reduxState.pointer).toEqual(0);
-    expect(reduxState.stack).toHaveLength(1);
+    assert.deepStrictEqual(reduxState.pointer, 0);
+    assert.strictEqual(reduxState.stack.length, 1);
 });
 
 test('cantRedo', () => {
@@ -78,8 +79,8 @@ test('cantRedo', () => {
     // Redo when there's no redo stack
     reduxState = undoReducer(reduxState /* state */, redo() /* action */);
 
-    expect(reduxState.pointer).toEqual(0);
-    expect(reduxState.stack).toHaveLength(1);
+    assert.deepStrictEqual(reduxState.pointer, 0);
+    assert.strictEqual(reduxState.stack.length, 1);
 });
 
 test('undo', () => {
@@ -92,10 +93,10 @@ test('undo', () => {
     reduxState = undoReducer(reduxState /* state */, undoSnapshot([state2]) /* action */);
     reduxState = undoReducer(reduxState /* state */, undo() /* action */);
 
-    expect(reduxState.pointer).toEqual(0);
-    expect(reduxState.stack).toHaveLength(2);
-    expect(reduxState.stack[0]).toEqual(state1);
-    expect(reduxState.stack[1]).toEqual(state2);
+    assert.deepStrictEqual(reduxState.pointer, 0);
+    assert.strictEqual(reduxState.stack.length, 2);
+    assert.deepStrictEqual(reduxState.stack[0], state1);
+    assert.deepStrictEqual(reduxState.stack[1], state2);
 });
 
 test('redo', () => {
@@ -110,10 +111,10 @@ test('redo', () => {
 
     // Now redo and check equality with previous state
     newReduxState = undoReducer(newReduxState /* state */, redo() /* action */);
-    expect(newReduxState.pointer).toEqual(reduxState.pointer);
-    expect(newReduxState.stack).toHaveLength(reduxState.stack.length);
-    expect(newReduxState.stack[0]).toEqual(reduxState.stack[0]);
-    expect(reduxState.stack[1]).toEqual(reduxState.stack[1]);
+    assert.deepStrictEqual(newReduxState.pointer, reduxState.pointer);
+    assert.strictEqual(newReduxState.stack.length, reduxState.stack.length);
+    assert.deepStrictEqual(newReduxState.stack[0], reduxState.stack[0]);
+    assert.deepStrictEqual(reduxState.stack[1], reduxState.stack[1]);
 });
 
 test('undoSnapshotCantRedo', () => {
@@ -127,18 +128,18 @@ test('undoSnapshotCantRedo', () => {
     reduxState = undoReducer(reduxState /* state */, undoSnapshot([state2]) /* action */);
     reduxState = undoReducer(reduxState /* state */, undo() /* action */);
 
-    expect(reduxState.pointer).toEqual(0);
-    expect(reduxState.stack).toHaveLength(2);
+    assert.deepStrictEqual(reduxState.pointer, 0);
+    assert.strictEqual(reduxState.stack.length, 2);
 
     // Snapshot
     reduxState = undoReducer(reduxState /* state */, undoSnapshot([state3]) /* action */);
     // Redo should do nothing
     const newReduxState = undoReducer(reduxState /* state */, redo() /* action */);
 
-    expect(newReduxState.pointer).toEqual(reduxState.pointer);
-    expect(newReduxState.stack).toHaveLength(reduxState.stack.length);
-    expect(newReduxState.stack[0]).toEqual(reduxState.stack[0]);
-    expect(newReduxState.stack[1]).toEqual(state3);
+    assert.deepStrictEqual(newReduxState.pointer, reduxState.pointer);
+    assert.strictEqual(newReduxState.stack.length, reduxState.stack.length);
+    assert.deepStrictEqual(newReduxState.stack[0], reduxState.stack[0]);
+    assert.deepStrictEqual(newReduxState.stack[1], state3);
 });
 
 test('snapshotAtMaxStackSize', () => {
@@ -153,18 +154,19 @@ test('snapshotAtMaxStackSize', () => {
         reduxState = undoReducer(reduxState /* state */, undoSnapshot([getState(num)]) /* action */);
     }
 
-    expect(reduxState.pointer).toEqual(MAX_STACK_SIZE - 1);
-    expect(reduxState.stack).toHaveLength(MAX_STACK_SIZE);
-    expect(reduxState.stack[0].state).toEqual(1);
+    assert.deepStrictEqual(reduxState.pointer, MAX_STACK_SIZE - 1);
+    assert.strictEqual(reduxState.stack.length, MAX_STACK_SIZE);
+    assert.deepStrictEqual(reduxState.stack[0].state, 1);
 
     // Push one more
     reduxState = undoReducer(reduxState /* state */, undoSnapshot([getState(num)]) /* action */);
 
     // Stack size stays the same
-    expect(reduxState.pointer).toEqual(MAX_STACK_SIZE - 1);
-    expect(reduxState.stack).toHaveLength(MAX_STACK_SIZE);
-    expect(reduxState.stack[0].state).toEqual(2); // State 1 was cut off
-    expect(reduxState.stack[MAX_STACK_SIZE - 1].state).toEqual(MAX_STACK_SIZE + 1); // Newest added state is at end
+    assert.deepStrictEqual(reduxState.pointer, MAX_STACK_SIZE - 1);
+    assert.strictEqual(reduxState.stack.length, MAX_STACK_SIZE);
+    assert.deepStrictEqual(reduxState.stack[0].state, 2); // State 1 was cut off
+    // Newest added state is at end
+    assert.deepStrictEqual(reduxState.stack[MAX_STACK_SIZE - 1].state, MAX_STACK_SIZE + 1);
 });
 
 test('undoRedoAtMaxStackSize', () => {
@@ -184,9 +186,9 @@ test('undoRedoAtMaxStackSize', () => {
     reduxState = undoReducer(reduxState /* state */, undo() /* action */);
     reduxState = undoReducer(reduxState /* state */, redo() /* action */);
 
-    expect(reduxState.pointer).toEqual(MAX_STACK_SIZE - 2);
-    expect(reduxState.stack).toHaveLength(MAX_STACK_SIZE);
-    expect(reduxState.stack[0].state).toEqual(1);
+    assert.deepStrictEqual(reduxState.pointer, MAX_STACK_SIZE - 2);
+    assert.strictEqual(reduxState.stack.length, MAX_STACK_SIZE);
+    assert.deepStrictEqual(reduxState.stack[0].state, 1);
 });
 
 test('undoSnapshotAtMaxStackSize', () => {
@@ -206,9 +208,10 @@ test('undoSnapshotAtMaxStackSize', () => {
     reduxState = undoReducer(reduxState /* state */, undo() /* action */);
     reduxState = undoReducer(reduxState /* state */, undoSnapshot([getState(num)]) /* action */);
 
-    expect(reduxState.pointer).toEqual(MAX_STACK_SIZE - 2);
-    expect(reduxState.stack).toHaveLength(MAX_STACK_SIZE - 1);
-    expect(reduxState.stack[0].state).toEqual(1);
-    expect(reduxState.stack[MAX_STACK_SIZE - 2].state).toEqual(MAX_STACK_SIZE + 1); // Newest added state is at end
-    expect(reduxState.stack[MAX_STACK_SIZE - 3].state).toEqual(MAX_STACK_SIZE - 2); // Old redo state is gone
+    assert.deepStrictEqual(reduxState.pointer, MAX_STACK_SIZE - 2);
+    assert.strictEqual(reduxState.stack.length, MAX_STACK_SIZE - 1);
+    assert.deepStrictEqual(reduxState.stack[0].state, 1);
+    // Newest added state is at end
+    assert.deepStrictEqual(reduxState.stack[MAX_STACK_SIZE - 2].state, MAX_STACK_SIZE + 1);
+    assert.deepStrictEqual(reduxState.stack[MAX_STACK_SIZE - 3].state, MAX_STACK_SIZE - 2); // Old redo state is gone
 });

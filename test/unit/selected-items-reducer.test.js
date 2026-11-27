@@ -1,4 +1,5 @@
-/* eslint-env jest */
+import {test} from 'node:test';
+import assert from 'node:assert';
 import selectedItemsReducer, {
     setSelectedItems, clearSelectedItems
 } from '../../src/reducers/selected-items';
@@ -6,7 +7,10 @@ import selectedItemsReducer, {
 test('initialState', () => {
     let defaultState;
 
-    expect(selectedItemsReducer(defaultState /* state */, {type: 'anything'} /* action */)).toBeDefined();
+    assert.notStrictEqual(
+        typeof selectedItemsReducer(defaultState /* state */, {type: 'anything'} /* action */),
+        'undefined'
+    );
 });
 
 test('setSelectedItems', () => {
@@ -15,14 +19,16 @@ test('setSelectedItems', () => {
     const newSelected1 = ['selected1', 'selected2'];
     const newSelected2 = ['selected1', 'selected3'];
     const unselected = [];
-    expect(selectedItemsReducer(defaultState /* state */, setSelectedItems(newSelected1) /* action */))
-        .toEqual(newSelected1);
-    expect(selectedItemsReducer(newSelected1, setSelectedItems(newSelected2) /* action */))
-        .toEqual(newSelected2);
-    expect(selectedItemsReducer(newSelected1, setSelectedItems(unselected) /* action */))
-        .toEqual(unselected);
-    expect(selectedItemsReducer(defaultState, setSelectedItems(unselected) /* action */))
-        .toEqual(unselected);
+    assert.deepStrictEqual(
+        selectedItemsReducer(defaultState /* state */, setSelectedItems(newSelected1) /* action */),
+        newSelected1
+    );
+    assert.deepStrictEqual(
+        selectedItemsReducer(newSelected1, setSelectedItems(newSelected2) /* action */),
+        newSelected2
+    );
+    assert.deepStrictEqual(selectedItemsReducer(newSelected1, setSelectedItems(unselected) /* action */), unselected);
+    assert.deepStrictEqual(selectedItemsReducer(defaultState, setSelectedItems(unselected) /* action */), unselected);
 });
 
 test('clearSelectedItems', () => {
@@ -30,19 +36,17 @@ test('clearSelectedItems', () => {
 
     const selectedState = ['selected1', 'selected2'];
     const unselectedState = [];
-    expect(selectedItemsReducer(defaultState /* state */, clearSelectedItems() /* action */))
-        .toHaveLength(0);
-    expect(selectedItemsReducer(selectedState /* state */, clearSelectedItems() /* action */))
-        .toHaveLength(0);
-    expect(selectedItemsReducer(unselectedState /* state */, clearSelectedItems() /* action */))
-        .toHaveLength(0);
+    assert.strictEqual(selectedItemsReducer(defaultState /* state */, clearSelectedItems() /* action */).length, 0);
+    assert.strictEqual(selectedItemsReducer(selectedState /* state */, clearSelectedItems() /* action */).length, 0);
+    assert.strictEqual(selectedItemsReducer(unselectedState /* state */, clearSelectedItems() /* action */).length, 0);
 });
 
 test('invalidsetSelectedItems', () => {
     const origState = ['selected1', 'selected2'];
 
-    expect(selectedItemsReducer(origState /* state */, setSelectedItems() /* action */))
-        .toBe(origState);
-    expect(selectedItemsReducer(origState /* state */, setSelectedItems('notAnArray') /* action */))
-        .toBe(origState);
+    assert.strictEqual(selectedItemsReducer(origState /* state */, setSelectedItems() /* action */), origState);
+    assert.strictEqual(
+        selectedItemsReducer(origState /* state */, setSelectedItems('notAnArray') /* action */),
+        origState
+    );
 });

@@ -1,23 +1,21 @@
-/* eslint-env jest */
+import {test} from 'node:test';
+import assert from 'node:assert';
 import Modes from '../../src/lib/modes';
 import reducer, {changeMode} from '../../src/reducers/modes';
 
 test('initialState', () => {
     let defaultState;
-    expect(reducer(defaultState /* state */, {type: 'anything'} /* action */) in Modes).toBeTruthy();
+    assert.ok(reducer(defaultState /* state */, {type: 'anything'} /* action */) in Modes);
 });
 
 test('changeMode', () => {
     let defaultState;
-    expect(reducer(defaultState /* state */, changeMode(Modes.ERASER) /* action */)).toBe(Modes.ERASER);
-    expect(reducer(Modes.ERASER /* state */, changeMode(Modes.ERASER) /* action */))
-        .toBe(Modes.ERASER);
-    expect(reducer(Modes.BRUSH /* state */, changeMode(Modes.ERASER) /* action */))
-        .toBe(Modes.ERASER);
+    assert.strictEqual(reducer(defaultState /* state */, changeMode(Modes.ERASER) /* action */), Modes.ERASER);
+    assert.strictEqual(reducer(Modes.ERASER /* state */, changeMode(Modes.ERASER) /* action */), Modes.ERASER);
+    assert.strictEqual(reducer(Modes.BRUSH /* state */, changeMode(Modes.ERASER) /* action */), Modes.ERASER);
 });
 
 test('invalidChangeMode', () => {
-    expect(reducer(Modes.BRUSH /* state */, changeMode('non-existant mode') /* action */))
-        .toBe(Modes.BRUSH);
-    expect(reducer(Modes.BRUSH /* state */, changeMode() /* action */)).toBe(Modes.BRUSH);
+    assert.strictEqual(reducer(Modes.BRUSH /* state */, changeMode('non-existant mode') /* action */), Modes.BRUSH);
+    assert.strictEqual(reducer(Modes.BRUSH /* state */, changeMode() /* action */), Modes.BRUSH);
 });

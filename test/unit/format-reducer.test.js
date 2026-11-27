@@ -1,34 +1,35 @@
-/* eslint-env jest */
+import {test} from 'node:test';
+import assert from 'node:assert';
 import Formats from '../../src/lib/format';
 import reducer, {changeFormat} from '../../src/reducers/format';
 import {undo, redo} from '../../src/reducers/undo';
 
 test('initialState', () => {
     let defaultState;
-    expect(reducer(defaultState /* state */, {type: 'anything'} /* action */)).toBeNull();
+    assert.strictEqual(reducer(defaultState /* state */, {type: 'anything'} /* action */), null);
 });
 
 test('changeFormat', () => {
     let defaultState;
-    expect(reducer(defaultState /* state */, changeFormat(Formats.BITMAP) /* action */)).toBe(Formats.BITMAP);
-    expect(reducer(Formats.BITMAP /* state */, changeFormat(Formats.BITMAP) /* action */))
-        .toBe(Formats.BITMAP);
-    expect(reducer(Formats.BITMAP /* state */, changeFormat(Formats.VECTOR) /* action */))
-        .toBe(Formats.VECTOR);
+    assert.strictEqual(reducer(defaultState /* state */, changeFormat(Formats.BITMAP) /* action */), Formats.BITMAP);
+    assert.strictEqual(reducer(Formats.BITMAP /* state */, changeFormat(Formats.BITMAP) /* action */), Formats.BITMAP);
+    assert.strictEqual(reducer(Formats.BITMAP /* state */, changeFormat(Formats.VECTOR) /* action */), Formats.VECTOR);
 });
 
 test('undoRedoChangeFormat', () => {
     let defaultState;
     let reduxState = reducer(defaultState /* state */, changeFormat(Formats.BITMAP) /* action */);
-    expect(reduxState).toBe(Formats.BITMAP);
+    assert.strictEqual(reduxState, Formats.BITMAP);
     reduxState = reducer(reduxState /* state */, undo(Formats.BITMAP_SKIP_CONVERT) /* action */);
-    expect(reduxState).toBe(Formats.BITMAP_SKIP_CONVERT);
+    assert.strictEqual(reduxState, Formats.BITMAP_SKIP_CONVERT);
     reduxState = reducer(reduxState /* state */, redo(Formats.VECTOR_SKIP_CONVERT) /* action */);
-    expect(reduxState).toBe(Formats.VECTOR_SKIP_CONVERT);
+    assert.strictEqual(reduxState, Formats.VECTOR_SKIP_CONVERT);
 });
 
 test('invalidChangeMode', () => {
-    expect(reducer(Formats.BITMAP /* state */, changeFormat('non-existant mode') /* action */))
-        .toBe(Formats.BITMAP);
-    expect(reducer(Formats.BITMAP /* state */, changeFormat() /* action */)).toBe(Formats.BITMAP);
+    assert.strictEqual(
+        reducer(Formats.BITMAP /* state */, changeFormat('non-existant mode') /* action */),
+        Formats.BITMAP
+    );
+    assert.strictEqual(reducer(Formats.BITMAP /* state */, changeFormat() /* action */), Formats.BITMAP);
 });
