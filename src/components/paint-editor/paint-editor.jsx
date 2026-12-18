@@ -56,7 +56,6 @@ const messages = defineMessages({
         id: 'paint.paintEditor.vector'
     },
     canvasReadbackBlocked: {
-        // eslint-disable-next-line max-len
         defaultMessage: 'Your browser is preventing this page from reading true pixel data. Editing costumes may result in corruption, and several tools will not work at all. Please adjust your browser settings for this site for the editor to work properly.',
         description: 'Warning shown in the paint editor when the browser blocks or adds noise to canvas readback',
         id: 'tw.paint.canvasReadbackBlocked'
@@ -74,7 +73,7 @@ const PaintEditorComponent = props => (
         dir={props.rtl ? 'rtl' : 'ltr'}
         data-paint-theme={props.theme}
     >
-        {props.canvas !== null ? ( // eslint-disable-line no-negated-condition
+        {props.canvas !== null ? (
             <div className={styles.editorContainerTop}>
                 {/* First row */}
                 <div className={styles.row}>
@@ -148,7 +147,7 @@ const PaintEditorComponent = props => (
 
         <div className={styles.topAlignRow}>
             {/* Modes */}
-            {props.canvas !== null && isVector(props.format) ? ( // eslint-disable-line no-negated-condition
+            {props.canvas !== null && isVector(props.format) ? (
                 <div className={styles.modeSelector}>
                     <SelectMode
                         onUpdateImage={props.onUpdateImage}
@@ -181,7 +180,7 @@ const PaintEditorComponent = props => (
                 </div>
             ) : null}
 
-            {props.canvas !== null && isBitmap(props.format) ? ( // eslint-disable-line no-negated-condition
+            {props.canvas !== null && isBitmap(props.format) ? (
                 <div className={styles.modeSelector}>
                     <BitBrushMode
                         onUpdateImage={props.onUpdateImage}

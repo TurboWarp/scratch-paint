@@ -33,7 +33,7 @@ const SelectionHOC = function (WrappedComponent) {
         }
         render () {
             const {
-                hoveredItemId, // eslint-disable-line no-unused-vars
+                hoveredItemId,
                 ...props
             } = this.props;
             return (

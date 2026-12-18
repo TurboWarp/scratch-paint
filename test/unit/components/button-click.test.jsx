@@ -1,8 +1,8 @@
 import {describe, test, mock} from 'node:test';
 import assert from 'node:assert';
-import React from 'react'; // eslint-disable-line no-unused-vars
+import React from 'react';
 import {shallow} from 'enzyme';
-import Button from '../../../src/components/button/button.jsx'; // eslint-disable-line no-unused-vars, max-len
+import Button from '../../../src/components/button/button.jsx';
 
 describe('Button', () => {
     test('triggers callback when clicked', () => {

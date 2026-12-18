@@ -25,9 +25,7 @@ class TWPaintEditorWrapper extends React.Component {
     }
     render () {
         const {
-            /* eslint-disable no-unused-vars */
             onResetZoomLevels,
-            /* eslint-enable no-unused-vars */
             ...props
         } = this.props;
         return (

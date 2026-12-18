@@ -54,7 +54,7 @@ class FillTool extends paper.Tool {
             // Null color means transparent because that is the standard in vector
             color = TRANSPARENT;
         }
-        let changed = false;
+        let changed;
         if (event.event.shiftKey) {
             changed = floodFillAll(event.point.x, event.point.y, color, sourceContext, destContext);
         } else {

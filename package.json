@@ -7,9 +7,7 @@
   "scripts": {
     "build": "npm run clean && webpack --progress --colors --bail",
     "clean": "rimraf ./dist && mkdirp dist && rimraf ./playground && mkdirp playground",
-    "i18n:push": "tx-push-src scratch-editor paint-editor ./translations/en.json",
-    "i18n:src": "rimraf ./translations/messages && babel src > tmp.js && rimraf tmp.js && ./scripts/build-i18n-source.js ./translations/messages/ ./translations/",
-    "lint": "eslint . --ext .js,.jsx",
+    "lint": "eslint",
     "start": "webpack-dev-server",
     "test": "npm run unit",
     "unit": "node --require ./test/helpers/setup.js --test \"test/**/*.test.js\" \"test/**/*.test.jsx\"",
@@ -46,28 +44,24 @@
     "scratch-render-fonts": "^1.0.0-prerelease.20210401210003"
   },
   "devDependencies": {
-    "@babel/cli": "^7.23.0",
     "@babel/core": "^7.23.2",
     "@babel/node": "^7.22.19",
     "@babel/preset-env": "^7.23.2",
     "@babel/preset-react": "^7.22.15",
     "@babel/register": "7.29.13",
+    "@eslint/compat": "2.1.1",
+    "@eslint/js": "10.0.1",
     "autoprefixer": "9.7.4",
-    "babel-eslint": "10.1.0",
     "babel-loader": "8.2.5",
-    "babel-plugin-react-intl": "3.0.1",
     "babel-plugin-transform-object-rest-spread": "6.26.0",
     "css-loader": "3.4.0",
     "enzyme": "3.11.0",
     "enzyme-adapter-react-16": "1.15.6",
-    "eslint": "8.55.0",
-    "eslint-config-scratch": "9.0.3",
-    "eslint-plugin-import": "2.29.0",
-    "eslint-plugin-react": "7.33.2",
-    "gh-pages": "3.2.3",
+    "eslint": "10.17.0",
+    "eslint-plugin-react": "7.37.5",
+    "globals": "17.15.0",
     "html-webpack-plugin": "3.2.0",
     "jsdom": "31.0.1",
-    "json": "9.0.6",
     "lodash.defaultsdeep": "4.6.1",
     "mkdirp": "1.0.4",
     "postcss-import": "12.0.1",
@@ -102,5 +96,10 @@
     "last 3 versions",
     "Safari >= 8",
     "iOS >= 8"
-  ]
+  ],
+  "overrides": {
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
+  }
 }

@@ -881,16 +881,9 @@ const _paperColorToCanvasStyle = function (color, context) {
         if (color.gradient.radial) {
             // Adapted from:
             // https://github.com/paperjs/paper.js/blob/b081fd72c72cd61331313c3961edb48f3dfaffbd/src/style/Color.js#L926-L935
-            let {highlight} = color;
+            const {highlight} = color;
             const start = highlight || origin;
             const radius = destination.getDistance(origin);
-            if (highlight) {
-                const vector = highlight.subtract(origin);
-                if (vector.getLength() > radius) {
-                    // Paper ¯\_(ツ)_/¯
-                    highlight = origin.add(vector.normalize(radius - 0.1));
-                }
-            }
             canvasGradient = context.createRadialGradient(
                 start.x, start.y,
                 0,
