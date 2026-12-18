@@ -7,9 +7,7 @@ import {createStore} from 'redux';
 import reducer from './reducers/combine-reducers';
 import {intlInitialState, IntlProvider} from './reducers/intl.js';
 import styles from './playground.css';
-// scratch-render-fonts is a playground-only dep. Fonts are expected to be imported
-// as a peer dependency, otherwise there will be two copies of them.
-import 'scratch-render-fonts';
+import {loadFonts} from '@turbowarp/scratch-render-fonts';
 
 const appTarget = document.createElement('div');
 appTarget.setAttribute('class', styles.playgroundContainer);
@@ -182,10 +180,12 @@ class Playground extends React.Component {
     }
 
 }
-ReactDOM.render((
-    <Provider store={store}>
-        <IntlProvider>
-            <Playground />
-        </IntlProvider>
-    </Provider>
-), appTarget);
+loadFonts().then(() => {
+    ReactDOM.render((
+        <Provider store={store}>
+            <IntlProvider>
+                <Playground />
+            </IntlProvider>
+        </Provider>
+    ), appTarget);
+});

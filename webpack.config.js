@@ -58,6 +58,10 @@ const base = {
             loader: 'url-loader'
         },
         {
+            test: /\.woff2$/,
+            loader: 'url-loader'
+        },
+        {
             test: /\.svg$/,
             loader: 'svg-url-loader?noquotes'
         }]
