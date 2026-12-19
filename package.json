@@ -22,7 +22,7 @@
     "url": "https://github.com/LLK/scratch-paint.git"
   },
   "dependencies": {
-    "@turbowarp/nanolog": "^0.2.0",
+    "@turbowarp/nanolog": "^1.0.1",
     "@turbowarp/paper": "^0.13.0",
     "classnames": "2.2.5",
     "keymirror": "0.1.1",
