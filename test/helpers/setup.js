@@ -4,8 +4,9 @@ const {JSDOM} = require('jsdom');
 const Enzyme = require('enzyme');
 const Adapter = require('enzyme-adapter-react-16');
 
-require('@babel/register')({
-    extensions: ['.js', '.jsx']
+require('@babel/register').default({
+    extensions: ['.js', '.jsx'],
+    plugins: ['@babel/plugin-transform-modules-commonjs']
 });
 
 // Stub out non-JS imports that webpack would normally handle.
