@@ -11,7 +11,7 @@ npm start
 npm run webpack
 ```
 
-Development playground runs on http://localhost:8078/playground/. Note that http://localhost:8078/ gives you the **built** playground, not the development playground.
+Development playground runs on http://localhost:8078/.
 
 For more information, see https://docs.turbowarp.org/development/getting-started
 
