@@ -3,7 +3,6 @@ const path = require('path');
 
 // Plugins
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const UglifyJsPlugin = require('uglifyjs-webpack-plugin');
 
 // PostCss
 const autoprefixer = require('autoprefixer');
@@ -66,13 +65,6 @@ const base = {
             loader: 'svg-url-loader?noquotes'
         }]
     },
-    optimization: {
-        minimizer: [
-            new UglifyJsPlugin({
-                include: /\.min\.js$/
-            })
-        ]
-    },
     plugins: []
 };
 
@@ -97,29 +89,5 @@ module.exports = [
                 title: 'Scratch 3.0 Paint Editor Playground'
             })
         ])
-    }),
-    // For use as a library
-    defaultsDeep({}, base, {
-        externals: {
-            'prop-types': 'prop-types',
-            'react': 'react',
-            'react-dom': 'react-dom',
-            'react-intl': 'react-intl',
-            'react-intl-redux': 'react-intl-redux',
-            'react-popover': 'react-popover',
-            'react-redux': 'react-redux',
-            'react-responsive': 'react-responsive',
-            'react-style-proptype': 'react-style-proptype',
-            'react-tooltip': 'react-tooltip',
-            'redux': 'redux'
-        },
-        entry: {
-            'scratch-paint': './src/index.js'
-        },
-        output: {
-            path: path.resolve(__dirname, 'dist'),
-            filename: '[name].js',
-            libraryTarget: 'commonjs2'
-        }
     })
 ];
