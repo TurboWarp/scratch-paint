@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build playground
-        run: npm run build
+        run: npm run webpack
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

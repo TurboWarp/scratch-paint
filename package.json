@@ -5,7 +5,7 @@
   "main": "./dist/scratch-paint.js",
   "browser": "./src/index.js",
   "scripts": {
-    "build": "npm run clean && webpack --progress --colors --bail",
+    "webpack": "npm run clean && webpack --progress --colors --bail",
     "clean": "rimraf ./dist && mkdirp dist && rimraf ./playground && mkdirp playground",
     "lint": "eslint",
     "start": "webpack-dev-server",
